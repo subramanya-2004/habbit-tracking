@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HabitFlow - Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <p class="hero__date" id="todayText"></p>
+      <h1>HabitFlow</h1>
+      <p class="hero__subtitle">Build momentum one day at a time.</p>
+    </header>
+
+    <section class="summary-grid" aria-label="Daily summary">
+      <article class="summary-card">
+        <p class="summary-label">Completed Today</p>
+        <p class="summary-value" id="completedToday">0</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Active Habits</p>
+        <p class="summary-value" id="activeHabits">0</p>
+      </article>
+      <article class="summary-card">
+        <p class="summary-label">Total Check-Ins</p>
+        <p class="summary-value" id="totalCheckins">0</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Add or Edit Habit</h2>
+      <form id="habitForm" class="habit-form">
+        <label for="habitName" class="sr-only">Habit name</label>
+        <input
+          id="habitName"
+          name="habitName"
+          type="text"
+          placeholder="Example: Read 20 minutes"
+          maxlength="60"
+          required
+        />
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="saveButton">Save Habit</button>
+          <button type="button" class="btn btn-ghost" id="cancelEditButton" hidden>Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Your Habits</h2>
+        <div class="filters" role="group" aria-label="Filter habits">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="done">Done</button>
+          <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        </div>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>
+        No habits yet. Add one above to start your streak.
+      </p>
+      <ul id="habitList" class="habit-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <template id="habitCardTemplate">
+    <li class="habit-card">
+      <div class="habit-card__top">
+        <div>
+          <h3 class="habit-name"></h3>
+          <p class="habit-created"></p>
+        </div>
+        <button type="button" class="btn btn-check" data-action="toggle-today">Mark Today</button>
+      </div>
+
+      <div class="habit-stats">
+        <p><span class="stat-label">Current Streak:</span> <strong class="stat-current-streak">0</strong></p>
+        <p><span class="stat-label">Best Streak:</span> <strong class="stat-best-streak">0</strong></p>
+        <p><span class="stat-label">Check-ins:</span> <strong class="stat-checkins">0</strong></p>
+      </div>
+
+      <div class="week-row" aria-label="Last 7 days">
+        <p class="week-row__title">Last 7 Days</p>
+        <div class="week-grid"></div>
+      </div>
+
+      <div class="habit-card__actions">
+        <button type="button" class="btn btn-secondary" data-action="edit">Edit</button>
+        <button type="button" class="btn btn-danger" data-action="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
